@@ -53,6 +53,9 @@ is fetched once per process and cached. Any paid endpoint raises
 the dataset location with `PIVOTALPATH_PUBLICDATA_URL` if you've forked
 it.)
 
+The free data covers PivotalPath's headline indices; the full library is
+available to members at pivotalpath.com.
+
 ## Use
 
 ```python
@@ -149,7 +152,7 @@ class from the leading character of each id and route to the matching
 | `i`    | index | `iHFC`, `iQNT` |
 
 ```python
-df = pp.returns(id=['iHFC', 'iQNT'], start='202401', columns='name')
+df = pp.returns(id=['iHFC', 'iCRD'], start='202401', columns='name')
 df = pp.mtd(id='iHFC')                    # alias of pp.returns
 df = pp.info(id='iHFC')                   # catalog metadata for an id
 ```
@@ -192,7 +195,7 @@ from the public dataset — see [Without a key](#without-a-key)).
 Same shape as the HTTP API:
 
 - `select=['id', 'name']` — restrict columns
-- `id=['iHFC', 'iQNT']` — restrict to a list of ids
+- `id=['iHFC', 'iCRD']` — restrict to a list of ids
 - `date_min='202401'`, `date_max='202412'` — time-series window
 - `pivot=True`, `columns='name'` — wide-form output
 
